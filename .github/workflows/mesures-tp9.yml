@@ -1,0 +1,45 @@
+name: Mesures Ollama du TP9
+on:
+  pull_request:
+    paths:
+      - 'TP/TP9/evaluation/**'
+      - '.github/workflows/mesures-tp9.yml'
+permissions:
+  contents: read
+jobs:
+  mesures:
+    if: github.head_ref == 'tp9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: TP/TP9
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Installer le client et démarrer Ollama sur la boucle locale
+        run: |
+          pip install -e . 'fastapi==0.141.1' 'streamlit==1.66.1' uvicorn playwright
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.13.5
+          for i in {1..30}; do curl -fsS http://localhost:11434/api/tags && break || sleep 2; done
+          docker exec ollama ollama pull qwen2.5:1.5b
+          docker exec ollama ollama pull qwen3-embedding:0.6b
+      - name: Évaluer les réponses sur le corpus du cours
+        run: python evaluation/mesurer.py
+      - name: Capturer une question et ses citations dans Streamlit
+        run: |
+          python -m playwright install --with-deps chromium
+          export MAINTAI_API_KEY="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+          python -m maintai.dataset
+          uvicorn maintai.api.main:app --host 127.0.0.1 --port 8000 > /tmp/maintai-api.log 2>&1 &
+          python -m streamlit run ui/app.py --server.address 127.0.0.1 --server.headless true > /tmp/maintai-ui.log 2>&1 &
+          python evaluation/capture.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: mesures-et-interface-tp9
+          path: |
+            TP/TP9/mesures.jsonl
+            TP/TP9/docs/assistant.png
