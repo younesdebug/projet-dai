@@ -4,8 +4,8 @@ Usage : python -m maintai.rag.answer "Que faire si la vibration dépasse 15 mm/s
         python -m maintai.rag.answer --role admin "Combien coûte un roulement 6205 ?"
 """
 import argparse
-from html import escape
 import sys
+from html import escape
 
 from pydantic import BaseModel, Field, ValidationError
 
