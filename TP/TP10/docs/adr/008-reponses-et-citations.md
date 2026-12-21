@@ -1,0 +1,2 @@
+# ADR 008 · Réponses et citations
+Limiter la recherche aux documents autorisés pour le rôle avant de classer les passages. Retenir trois passages au plus. Valider le schéma JSON, puis ne conserver que les noms présents dans le contexte. En l’absence de source valide, le service s’abstient. Une citation ne garantit pas la fidélité de chaque phrase. Vérifier la procédure avec le technicien avant toute intervention.

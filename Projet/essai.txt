@@ -1,0 +1,5 @@
+{'temperature_c': 45, 'vibration_mm_s': 1, 'load_pct': 85, 'runtime_hours': 15000} {'failure_probability': 0.0028, 'alert': False, 'threshold': 0.15, 'model_version': '2026-12-21T10:18:07Z'} {'base': -3.7282510655495784, 'logit': -5.869664951079855, 'failure_probability': 0.002815867791343918, 'contributions': {'temperature_c': -2.0376907466311063, 'vibration_mm_s': -2.035534969377917, 'load_pct': 1.3132629798319881, 'runtime_hours': 0.6185488506467577}}
+{'temperature_c': 72.5, 'vibration_mm_s': 6.1, 'load_pct': 85, 'runtime_hours': 15000} {'failure_probability': 0.9553, 'alert': True, 'threshold': 0.15, 'model_version': '2026-12-21T10:18:07Z'} {'base': -3.7282510655495784, 'logit': 3.061864877558083, 'failure_probability': 0.9552920120086804, 'contributions': {'vibration_mm_s': 3.1251280047993886, 'temperature_c': 1.733176107829527, 'load_pct': 1.3132629798319881, 'runtime_hours': 0.6185488506467577}}
+predict médiane sur 50 appels (ms) 3.37
+explain médiane sur 50 appels (ms) 2.99
+Contrôles réussis, dont les refus 401 et 422.

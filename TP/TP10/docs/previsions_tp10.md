@@ -1,0 +1,1 @@
+Avant le calcul des seuils, le coût d’une panne manquée (10 000 DH) pousse à déclencher plus tôt. Hypothèse retenue pour l’expérience : un seuil inférieur à 0,30. En pondérant les coefficients du générateur par la dispersion des entrées, le classement attendu est vibration, température, charge, ancienneté. Ces hypothèses sont celles de la préparation assistée du TP.
