@@ -1,0 +1,17 @@
+{
+  "vibration_mm_s": 2.163888692652522,
+  "temperature_c": 1.3703605606169542,
+  "load_pct": 1.2480690625176554,
+  "runtime_hours": 0.7177297160268913
+}
+{
+  "base": -3.7282510655495784,
+  "logit": 3.061864877558083,
+  "failure_probability": 0.9552920120086804,
+  "contributions": {
+    "vibration_mm_s": 3.1251280047993886,
+    "temperature_c": 1.733176107829527,
+    "load_pct": 1.3132629798319881,
+    "runtime_hours": 0.6185488506467577
+  }
+}
